@@ -1,0 +1,6 @@
+{
+  "name": "MATHRA Keyboard",
+  "description": "Native Android Sinhala and English keyboard with the Phase 09 Battery-First Live Effects Engine and interactive Effect Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
