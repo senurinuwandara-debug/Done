@@ -46,9 +46,16 @@ jobs:
           fi
 
       - name: Build debug APK
+        shell: bash
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          if ! ./gradlew assembleDebug 2>&1 | tee build.log; then
+            msg=$( { grep '^e: ' build.log; sed -n '/What went wrong/,/\* Try:/p' build.log; } | head -40 )
+            msg=${msg//'%'/'%25'}
+            msg=${msg//$'\n'/'%0A'}
+            echo "::error title=Build error::$msg"
+            exit 1
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
